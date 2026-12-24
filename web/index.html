@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山之間 SHAN ZHI JIÀN</title>
+<style>
+:root{--bg:#E9E5DC;--ivory:#F5F3EE;--grey:#A7A49D;--ink:#292A27;--earth:#514B42;--wood:#78634F;--moss:#737A68;--warm:#C7AA80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.serif{font-family:"Songti SC","STSong","SimSun",serif}
+.en{font-family:Georgia,"Times New Roman",serif;letter-spacing:.35em}
+header{position:sticky;top:0;background:rgba(233,229,220,.94);backdrop-filter:blur(6px);border-bottom:1px solid #d8d2c6;padding:14px 5vw;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:50}
+header .brand{font-size:19px;letter-spacing:.2em}
+header nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+header nav a{color:var(--earth);text-decoration:none;font-size:14px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 6vw;background:linear-gradient(180deg,#cfd4c8 0%,#9aa48f 45%,#514B42 100%);color:var(--ivory)}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:400;letter-spacing:.45em;text-indent:.45em}
+.hero .en{margin:18px 0;font-size:clamp(13px,2.4vw,18px)}
+.hero p{font-size:clamp(16px,2.6vw,21px);letter-spacing:.3em}
+.hero .slogan{margin-top:26px;font-style:italic;letter-spacing:.12em;opacity:.9}
+section{padding:70px 6vw;max-width:1180px;margin:0 auto}
+h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:.18em;margin-bottom:10px}
+.kicker{color:var(--moss);font-size:12px;letter-spacing:.4em;margin-bottom:14px}
+.lead{color:var(--earth);max-width:680px;margin-bottom:34px}
+.season-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:0}
+.season-tabs button{background:transparent;border:1px solid var(--grey);padding:14px 6px;cursor:pointer;font-size:15px;letter-spacing:.2em;color:var(--earth)}
+.season-tabs button.on{background:var(--earth);color:var(--ivory);border-color:var(--earth)}
+.season-panel{margin-top:22px;padding:44px 5vw;color:var(--ivory);min-height:300px}
+.season-panel h3{font-size:clamp(28px,5vw,44px);font-weight:400;letter-spacing:.3em;margin-bottom:14px}
+.season-panel .dishes{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid rgba(245,243,238,.6);padding:6px 16px;border-radius:20px;cursor:pointer;background:rgba(0,0,0,.15);color:var(--ivory);font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;align-items:center}
+.toolbar button{border:1px solid var(--grey);background:transparent;padding:8px 18px;border-radius:20px;cursor:pointer;font-size:14px}
+.toolbar button.on{background:var(--ink);color:var(--ivory)}
+.toolbar input{padding:9px 16px;border:1px solid var(--grey);border-radius:20px;background:var(--ivory);font-size:14px;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:var(--ivory);cursor:pointer}
+.card .ph{height:170px;display:flex;align-items:center;justify-content:center;color:rgba(245,243,238,.92);font-size:52px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:18px;font-weight:500;letter-spacing:.08em;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--earth)}
+.card .tags{font-size:12px;color:var(--moss);margin-top:10px;letter-spacing:.1em}
+.set{border-top:1px solid var(--grey);padding:34px 0}
+.set h3{font-size:24px;font-weight:400;letter-spacing:.15em}
+.set .sub{color:var(--moss);font-size:13px;letter-spacing:.25em;margin:4px 0 10px}
+.set ol{margin:16px 0 0 20px;color:var(--earth)}
+.set ol li{margin:5px 0;cursor:pointer}
+.set ol li:hover{color:var(--ink);text-decoration:underline}
+.btn{background:var(--earth);color:var(--ivory);border:none;padding:10px 24px;cursor:pointer;font-size:14px;letter-spacing:.15em}
+.btn.ghost{background:transparent;color:var(--earth);border:1px solid var(--grey)}
+dialog{border:none;padding:0;width:min(680px,94vw);max-height:92vh;overflow:auto;background:var(--ivory)}
+dialog::backdrop{background:rgba(41,42,39,.55)}
+.dlg{padding:34px 36px}
+.dlg h3{font-size:26px;font-weight:400;letter-spacing:.12em;margin-bottom:8px}
+.dlg .desc{color:var(--earth);margin-bottom:20px}
+.dlg h4{letter-spacing:.3em;font-size:13px;color:var(--moss);margin:20px 0 8px}
+.dlg .txt{white-space:pre-wrap;font-size:14.5px;color:#3a3b37}
+.dlg img.cover{width:100%;height:260px;object-fit:cover;margin-bottom:20px}
+.dlg label{display:block;font-size:13px;color:var(--earth);margin:14px 0 4px;letter-spacing:.15em}
+.dlg input,.dlg textarea,.dlg select{width:100%;padding:10px 12px;border:1px solid #cfc9ba;background:#fff;font-size:14.5px;font-family:inherit}
+.dlg textarea{min-height:90px}
+.row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.row .btn{flex:1}
+footer{background:var(--earth);color:#d9d4c8;padding:60px 6vw;text-align:center}
+footer .brand{font-size:22px;letter-spacing:.4em;color:var(--ivory)}
+.note{font-size:12.5px;color:var(--grey);margin-top:14px}
+@media(max-width:640px){.season-tabs{grid-template-columns:repeat(2,1fr)}section{padding:50px 5vw}}
+</style></head><body>
+<header><div class="brand serif">山之間 <span class="en" style="font-size:13px">SHAN ZHI JIÀN</span></div>
+<nav><a href="#philosophy">理念</a><a href="#seasons">四季</a><a href="#menu">菜单</a><a href="#sets">套餐</a><a href="#drinks">酒水</a><a href="#recipes">菜谱库</a></nav></header>
+
+<div class="hero"><h1 class="serif">山 之 間</h1><div class="en">SHAN ZHI JIÀN</div>
+<div class="en" style="font-size:12px">CONTEMPORARY SEASONAL GASTRONOMY</div>
+<p class="serif">山野之间，四时有味。</p><div class="slogan en">Some things are worth the journey.</div></div>
+
+<section id="philosophy"><div class="kicker">THE PHILOSOPHY</div>
+<h2 class="serif">自然有自己的时间</h2>
+<p class="lead">山有其形，野有其序，四时有其味。我们不追逐季节，而是顺应季节。菜单不是一份固定不变的清单，而是一份随自然更替的季节记录——每一次到访，都可能遇见不同的风景、光线、食材与味道。</p></section>
+
+<section id="seasons"><div class="kicker">THE SEASONS</div>
+<h2 class="serif">四季，是山之間永远在变化的菜单</h2>
+<div class="season-tabs" id="seasonTabs"></div><div class="season-panel" id="seasonPanel"></div></section>
+
+<section id="menu"><div class="kicker">THE MENU</div><h2 class="serif">当季料理</h2>
+<p class="lead">本地食材、季节变化与当代技法。点开任意一道菜，查看材料、做法与摆盘。</p>
+<div class="toolbar" id="catBar"></div><div class="grid" id="menuGrid"></div></section>
+
+<section id="sets"><div class="kicker">CHEF'S SETS</div><h2 class="serif">节日套餐</h2><div id="setList"></div></section>
+
+<section id="drinks"><div class="kicker">DRINKS</div><h2 class="serif">酒水与自制饮品</h2>
+<p class="lead">自制梅子酒与梅子露，是这间小厨把季节封存起来的方式。</p>
+<div class="grid" id="drinkGrid"></div></section>
+
+<section id="recipes"><div class="kicker">RECIPE LIBRARY</div><h2 class="serif">菜谱库</h2>
+<p class="lead">本地测试版：新增、编辑、删除与更换图片保存在这台电脑的浏览器里（localStorage），不回写 Muse 空间。改完可导出 JSON 备份。</p>
+<div class="toolbar"><button class="btn" onclick="openEdit(null)">＋ 新增菜谱</button>
+<button class="btn ghost" onclick="exportJSON()">导出 JSON</button>
+<button class="btn ghost" onclick="resetData()">恢复初始数据</button></div>
+<div class="grid" id="recipeGrid"></div></section>
+
+<footer><div class="brand serif">山 之 間</div><div class="en" style="margin:12px 0">SHAN ZHI JIÀN</div>
+<p>山野之间，四时有味 · 为一季风味，赴一程山野</p>
+<p class="note">本地测试版 · 数据备份于 2026-12-24 · Between Mountains and Seasons</p></footer>
+
+<dialog id="detailDlg"><div class="dlg" id="detailBody"></div></dialog>
+<dialog id="editDlg"><div class="dlg"><h3 class="serif" id="editTitle">编辑菜谱</h3>
+<label>菜名 *</label><input id="f-name">
+<label>分类</label><select id="f-cat"><option>前菜</option><option>汤</option><option>主菜</option><option>主食</option><option>甜品</option><option>酒水饮料</option></select>
+<label>描述</label><textarea id="f-desc"></textarea>
+<label>材料</label><textarea id="f-ing"></textarea>
+<label>做法</label><textarea id="f-steps"></textarea>
+<label>摆盘</label><textarea id="f-plating"></textarea>
+<label>搭配</label><input id="f-pairing">
+<label>标签（逗号分隔）</label><input id="f-tags">
+<label>备注</label><textarea id="f-notes"></textarea>
+<label>更换图片</label><input type="file" id="f-photo" accept="image/*">
+<div class="row"><button class="btn ghost" onclick="editDlg.close()">取消</button>
+<button class="btn" onclick="saveDish()">保存</button></div></div></dialog>
+
+<script>
+const INITIAL={"exportedAt": "2026-12-24", "brand": "山之間 SHAN ZHI JIÀN", "dishes": [{"id": 1, "category": "前菜", "name": "香煎三文鱼 & 扇贝柱", "slug": "salmon-scallop", "imageSlug": "salmon-scallop", "imageUrl": null, "description": "脆皮三文鱼与焦香扇贝，卧在芦笋蚕豆的青绿酱汁上——春天被煎出了声响。", "ingredients": "三文鱼、扇贝柱；芦笋、洋葱、蚕豆、青甜豆、菠菜；盐、胡椒、黄油、淡奶油、白葡萄酒；百里香、鸡高汤", "steps": "酱汁（芦笋蚕豆酱）：用油炒香洋葱，加少量黑胡椒，加入芦笋继续炒 2 分钟，再加入蚕豆，洋葱炒出焦糖色，加入白葡萄酒后炒半分钟，加入鸡高汤，小火熬 15 分钟，盐胡椒调味，加几片菠菜叶，搅拌机打匀过筛后煮至冒小泡，加淡奶油关火，加 5 克黄油以余温搅拌融化，完成。\n煎鱼和扇贝：小火加油低温煎鱼皮 1 分钟，出锅用盐胡椒调味；锅放油冒烟时放鱼皮的一面（同时放入扇贝柱），每一面 1 分钟，最后一分钟加百里香和一块黄油，勺子淋油，出锅后醒 5 分钟；用锅中余油炒甜豆。", "plating": "盘底放一层酱汁，酱汁中心放青甜豆，三文鱼和扇贝堆叠在甜豆上。", "pairing": "干白葡萄酒，或一杯冰镇梅子露", "tags": "招牌,圣诞", "source": "user", "notes": "", "sort": 0}, {"id": 2, "category": "前菜", "name": "冷泡糟卤虾", "slug": "zaolu-xia", "imageSlug": "zaolu-xia", "imageUrl": null, "description": "糟香是江南的凉意，虾在酒香里睡了一夜，醒来只剩清甜。", "ingredients": "", "steps": "", "plating": "", "pairing": "冰镇梅子酒，或干型雪莉", "tags": "备忘录", "source": "user", "notes": "", "sort": 1}, {"id": 3, "category": "前菜", "name": "腐皮卷", "slug": "fupi-juan", "imageSlug": "fupi-juan", "imageUrl": null, "description": "薄如蝉翼的腐皮，裹住山珍的鲜——素菜里最见功力的一卷。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录", "source": "user", "notes": "", "sort": 2}, {"id": 4, "category": "前菜", "name": "明太子西葫芦", "slug": "mentaiko-zucchini", "imageSlug": "mentaiko-zucchini", "imageUrl": null, "description": "明太子的咸鲜与微辣，落在烤得微焦的西葫芦上，海与田园在一口里相遇。", "ingredients": "", "steps": "", "plating": "", "pairing": "冰镇清酒，或梅子露气泡水", "tags": "备忘录,日式", "source": "user", "notes": "", "sort": 3}, {"id": 5, "category": "前菜", "name": "牛油果莎莎配玉米脆片", "slug": "avocado-salsa", "imageSlug": "avocado-salsa", "imageUrl": null, "description": "牛油果的绵、番茄的酸、玉米脆片的响——晚宴开场先热闹起来。", "ingredients": "牛油果、番茄、洋葱、香菜、青柠、盐、黑胡椒；玉米脆片", "steps": "建议做法（可改）：牛油果切小丁，番茄去籽切丁，洋葱与香菜切碎，青柠汁、盐、黑胡椒拌匀，静置 10 分钟让味道融合；玉米脆片入烤箱 180℃ 烤 3 分钟更脆，围边装盘，莎莎堆在中央。", "plating": "深色盘中央堆一座小山，脆片如花瓣围开，撒少许香菜叶与辣椒碎。", "pairing": "", "tags": "圣诞", "source": "user", "notes": "", "sort": 4}, {"id": 6, "category": "前菜", "name": "柚子芝麻菜沙拉", "slug": "pomelo-arugula", "imageSlug": "pomelo-arugula", "imageUrl": null, "description": "柚子的清苦与芝麻菜的辛香，是冬夜里一口醒神的绿。", "ingredients": "柚子、芝麻菜、橄榄油、蜂蜜、柠檬汁、盐、黑胡椒、烤坚果碎（可选）", "steps": "建议做法（可改）：柚子剥出果肉瓣、去筋膜；橄榄油、蜂蜜、柠檬汁、盐与黑胡椒调成油醋汁；芝麻菜铺盘，柚子瓣错落其上，淋汁，撒烤坚果碎即上桌。", "plating": "白盘留白，绿叶与柚子瓣疏密有致，油醋汁只点不浇透。", "pairing": "", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 5}, {"id": 7, "category": "前菜", "name": "意式生牛肉薄片", "slug": "beef-carpaccio", "imageSlug": "beef-carpaccio", "imageUrl": null, "description": "牛肉薄到透光，芝麻菜与帕玛森在上面落雪——不用开火的优雅。", "ingredients": "牛里脊（可生食级）150 克、芝麻菜、帕玛森芝士、橄榄油、柠檬汁、盐、黑胡椒、水瓜榴（可选）", "steps": "牛里脊冷冻至半硬，切 2 毫米薄片，铺在盘底轻轻压开；撒盐、黑胡椒，淋橄榄油与柠檬汁；芝麻菜堆在中央，刨帕玛森薄片，点缀水瓜榴。食材务必新鲜，冷藏至上桌前再调味。", "plating": "牛肉铺满盘面如花瓣，中央一小撮芝麻菜，芝士雪片斜落。", "pairing": "干白或起泡酒", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 6}, {"id": 8, "category": "前菜", "name": "黑松露温泉蛋", "slug": "truffle-egg", "imageSlug": "truffle-egg", "imageUrl": null, "description": "蛋黄将凝未凝，黑松露的香气先一步抵达——简单到只剩火候。", "ingredients": "鸡蛋 2 枚、黑松露酱或新鲜黑松露、淡奶油少许、盐、黄油、烤面包片", "steps": "鸡蛋室温回温，水温 65℃ 恒温泡 40 分钟（或水开后关火焖 12 分钟）；磕入小盅，加一小勺温热淡奶油与盐，刨黑松露或点黑松露酱，配黄油烤面包蘸食。", "plating": "小盅盛蛋，松露刨片覆面，面包条斜靠盅边。", "pairing": "", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 7}, {"id": 9, "category": "前菜", "name": "柠檬黄油煎带子", "slug": "lemon-scallop", "imageSlug": "lemon-scallop", "imageUrl": null, "description": "带子煎出金黄的边，柠檬黄油在盘底化作一层薄光。", "ingredients": "扇贝柱（带子）6 颗、黄油、柠檬、蒜末、盐、黑胡椒、欧芹碎", "steps": "带子吸干水分，盐胡椒调味；热锅少油，每面煎 1 分钟至金黄出锅；原锅下黄油、蒜末小火化开，挤柠檬汁、擦柠檬皮屑，淋回带子，撒欧芹碎。", "plating": "带子三三成列，酱汁只在盘底薄薄一层，柠檬皮屑点睛。", "pairing": "干白葡萄酒", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 8}, {"id": 10, "category": "汤", "name": "淮扬鲫鱼萝卜汤", "slug": "luobo-jiyu-tang", "imageSlug": "luobo-jiyu-tang", "imageUrl": null, "description": "奶白的鱼汤里，萝卜丝化到入口即无——淮扬老菜的耐心，都在这一碗里。", "ingredients": "鲫鱼 1 条、白萝卜 1 根、鲈鱼柳（可选）、姜、葱、花椒、猪油、色拉油、白胡椒、盐、香菜", "steps": "1、鲫鱼去鳞、去黑膜、剪鳍，80℃ 热水烫去表面粘液，冲凉后刮净，吸干水分。\n2、热锅凉油，下猪油与色拉油、姜片，煎鲫鱼至两面金黄。\n3、加葱姜与热水，大火煮 15–20 分钟至汤色奶白，撇去浮沫，盐后放。\n4、另起锅少油，煸香花椒，下萝卜丝炒去萝卜的臭味，炒至变白变软。\n5、捞出鲫鱼，鱼汤过滤去渣；用鱼汤煮萝卜丝至入口即化，白胡椒、盐调味。\n6、想吃鱼肉，用鲈鱼柳在萝卜汤里汆熟即可上桌，香菜点缀。", "plating": "汤碗盛汤，萝卜丝如银丝浮沉，鲈鱼柳卧于中央，香菜一撮。", "pairing": "", "tags": "备忘录,淮扬", "source": "user", "notes": "萝卜切丝后用花椒炒，是去掉萝卜臭味的关键一步。", "sort": 9}, {"id": 11, "category": "汤", "name": "薄壳米粥", "slug": "boqiaomi-zhou", "imageSlug": "boqiaomi-zhou", "imageUrl": null, "description": "潮汕的海味藏进一碗粥里，薄壳米的鲜，是海风的形状。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录,潮汕", "source": "user", "notes": "", "sort": 10}, {"id": 12, "category": "汤", "name": "白粥汆鲜鱼", "slug": "baizhou-cuan-yu", "imageSlug": "baizhou-cuan-yu", "imageUrl": null, "description": "白粥的温润托住鱼片的嫩——最朴素的底，最讲究的鲜。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录", "source": "user", "notes": "", "sort": 11}, {"id": 13, "category": "汤", "name": "板栗南瓜汤", "slug": "chestnut-pumpkin-soup", "imageSlug": "chestnut-pumpkin-soup", "imageUrl": null, "description": "板栗的粉糯与南瓜的甜，熬成冬夜里的一盏暖灯。", "ingredients": "南瓜、板栗、洋葱、黄油、淡奶油、高汤或清水、盐、白胡椒", "steps": "建议做法（可改）：黄油炒软洋葱，下南瓜块与去皮板栗略炒，加高汤没过食材，小火煮 20 分钟至软烂；料理机打至顺滑，回锅加淡奶油、盐与白胡椒调味，煮至微沸关火。", "plating": "汤面拉一圈奶油，用牙签划出纹样，中央放一颗完整的糖渍板栗。", "pairing": "", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 12}, {"id": 14, "category": "汤", "name": "煎三文鱼扇贝配南瓜浓汤", "slug": "salmon-pumpkin", "imageSlug": "salmon-pumpkin", "imageUrl": null, "description": "圣诞晚宴的前菜：海的鲜，落在南瓜的暖金色里。", "ingredients": "三文鱼、扇贝柱、南瓜、洋葱、黄油、淡奶油、高汤、盐、黑胡椒", "steps": "建议做法（可改）：南瓜浓汤同板栗南瓜汤的路数（可省板栗）；三文鱼与扇贝煎法同「香煎三文鱼 & 扇贝柱」。上桌时先在浅汤盘注入浓汤，再将鱼与扇贝置于中央。", "plating": "浅盘金汤为底，鱼与扇贝居中，奶油点三滴成弧。", "pairing": "", "tags": "圣诞", "source": "user", "notes": "", "sort": 13}, {"id": 15, "category": "主菜", "name": "黛安娜牛隔膜", "slug": "diana-beef", "imageSlug": "diana-beef", "imageUrl": null, "description": "棕酱熬了三十五分钟，蘑菇与奶油在锅里相遇——法式小馆的浪漫，粗犷上桌。", "ingredients": "牛隔膜（牛膈膜）；黄油、洋葱、番茄膏、面粉、冷高汤；蒜、口蘑、青豆、酒、淡奶油 100ml；盐、胡椒", "steps": "棕酱：黄油小火炒洋葱 2 分钟，放入面粉炒至榛子色，加入冷高汤，加入番茄膏，小火熬 35 分钟，过筛，盐胡椒调味，关火加入一小块黄油以余温融化，完成。\n黛安娜酱：热锅放油，料头（蒜和洋葱粒）炒香，加口蘑，一圈盐胡椒调味，蘑菇炒黄，加青豆炒 1 分钟，小火，加入酒和棕酱混合，小火浓缩，加入 100ml 奶油，煮 30 秒关火，加入一块黄油。\n煎牛膈膜：中大火下锅，煎至肌红蛋白溢出，翻面煎 1 分半钟，或每一面煎 1 分半钟。", "plating": "煎完牛肉的锅倒入黛安娜酱，放入牛隔膜混合，粗犷的摆盘即可。", "pairing": "波尔多梅洛", "tags": "招牌", "source": "user", "notes": "", "sort": 14}, {"id": 16, "category": "主菜", "name": "日式（泰式）猪软骨", "slug": "rishi-zhurungu", "imageSlug": "rishi-zhurungu", "imageUrl": null, "description": "鲣鱼高汤的鲜、味淋的甜，软骨炖到入口化开，鹌鹑蛋在收汁里裹上琥珀色。", "ingredients": "猪软骨、姜片、料酒、蒜、青葱、鲣鱼高汤、味淋、酱油、醋、老抽少许、冰糖、鹌鹑蛋、芝麻", "steps": "1、冷清水、姜片、料酒、猪软骨焯水 10 分钟捞出备用；\n2、蒜、青葱炒香，放入猪软骨略炒；\n3、倒入鲣鱼高汤、味淋、酱油、醋、老抽少许、冰糖；\n4、倒入高压锅压制；\n5、出锅去掉料渣，加入鹌鹑蛋收汁；\n6、出锅撒芝麻装盘。", "plating": "软骨堆叠成小丘，鹌鹑蛋错落，芝麻如雪轻撒。", "pairing": "梅子酒，或冰镇啤酒", "tags": "日式", "source": "user", "notes": "", "sort": 15}, {"id": 17, "category": "主菜", "name": "古法葱烧甲鱼", "slug": "congshao-jiayu", "imageSlug": "congshao-jiayu", "imageUrl": null, "description": "大葱与蒜籽先炸后烧，甲鱼在砂锅里收汁——老派功夫菜的仪式感。", "ingredients": "备料一：八角 5、桂皮 2、大葱 2、蒜籽 10、花椒 2 茶匙、干辣椒 7、姜片 5。\n备料二：猪油、豆瓣酱、生抽、蚝油、鸡精、味精、十三香、黑胡椒、干枸杞。\n备菜：甲鱼焯水、去皮、去油。", "steps": "1、热锅放猪油，大葱、蒜籽炸至金黄，葱段和大蒜捞出备用；\n2、锅内油下入姜片爆香，下入桂皮、八角，放入花椒、干辣椒煸香，加入豆瓣酱炒出红油；\n3、放入甲鱼翻炒，加入蚝油、生抽炒香，加入清水，加鸡精、味精、十三香、黑胡椒多一点调味，再加入少许酱油；\n4、倒入高压锅，中火压 10 分钟；\n5、砂锅用之前炸过的葱段打底；\n6、捞出甲鱼，汤过滤去除料渣；\n7、原汤下锅加入甲鱼、炸过的蒜子，大火收汁；\n8、起锅装入砂锅，撒上干枸杞。", "plating": "砂锅上桌，葱段垫底，枸杞点红，汤汁亮而浓。", "pairing": "温热黄酒", "tags": "功夫菜", "source": "user", "notes": "", "sort": 16}, {"id": 18, "category": "主菜", "name": "沙爹猪软骨", "slug": "shadie-zhurungu", "imageSlug": "shadie-zhurungu", "imageUrl": null, "description": "沙爹的花生与香料裹住软骨，南洋的热烈与胶质的温柔同席。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录", "source": "user", "notes": "", "sort": 17}, {"id": 19, "category": "主菜", "name": "葱炒梭子蟹", "slug": "congchao-suozixie", "imageSlug": "congchao-suozixie", "imageUrl": null, "description": "梭子蟹的甜，被一把葱的香气推到台前——海鲜最动人的打开方式。", "ingredients": "", "steps": "", "plating": "", "pairing": "冰镇梅子酒", "tags": "备忘录", "source": "user", "notes": "", "sort": 18}, {"id": 20, "category": "主菜", "name": "葱烧鲍鱼啫啫煲", "slug": "congshao-baoyu", "imageSlug": "congshao-baoyu", "imageUrl": null, "description": "啫啫作响的砂锅里，鲍鱼吸饱葱香——上桌那一刻，声音先到。", "ingredients": "", "steps": "", "plating": "", "pairing": "干白，或温黄酒", "tags": "备忘录", "source": "user", "notes": "", "sort": 19}, {"id": 21, "category": "主菜", "name": "酸菜鱼", "slug": "suancai-yu", "imageSlug": "suancai-yu", "imageUrl": null, "description": "酸菜的酸、泡椒的辣、鱼片的嫩，一盆江湖气，端上精致的桌也不怯场。", "ingredients": "", "steps": "", "plating": "", "pairing": "冰镇梅子露气泡水，解辣又解腻", "tags": "备忘录", "source": "user", "notes": "", "sort": 20}, {"id": 22, "category": "主菜", "name": "只蒸鱼配好米饭", "slug": "zhengyu-mifan", "imageSlug": "zhengyu-mifan", "imageUrl": null, "description": "主厨概念菜：一家只蒸鱼配好米饭的店——把一件事做到极致，就是全部菜单。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "主厨概念", "source": "concept", "notes": "概念菜：一条好鱼、一碗好米饭，别无他物。做法与选鱼标准待主厨亲自写下。", "sort": 21}, {"id": 23, "category": "主菜", "name": "香草黄油煎牛肋条配芦笋", "slug": "beef-rib-asparagus", "imageSlug": "beef-rib-asparagus", "imageUrl": null, "description": "圣诞晚宴的主菜：牛肋条的脂香，被芦笋的清绿稳稳接住。", "ingredients": "牛肋条、芦笋、黄油、百里香/迷迭香、蒜、盐、黑胡椒", "steps": "建议做法（可改）：牛肋条室温回温，盐胡椒调味；热锅煎至四面焦香，最后一分钟下黄油、香草与蒜，勺子淋油，醒肉 5 分钟切片；芦笋用锅中余油煎至微焦，盐调味垫底。", "plating": "芦笋平行铺底，牛肉片斜叠其上，淋一勺锅中香草黄油。", "pairing": "波尔多梅洛", "tags": "圣诞", "source": "user", "notes": "", "sort": 22}, {"id": 24, "category": "主菜", "name": "南海风味火锅", "slug": "nanhai-hotpot", "imageSlug": "nanhai-hotpot", "imageUrl": null, "description": "贝类、菌类与虾，在一锅南海的鲜里相聚——晚宴的后半程，交给热气。", "ingredients": "贝类、菌类、虾（圣诞晚宴菜单原样）；汤底与蘸料待补录", "steps": "", "plating": "", "pairing": "", "tags": "圣诞", "source": "user", "notes": "", "sort": 23}, {"id": 25, "category": "主菜", "name": "脆皮烤全鸡装盘", "slug": "roast-chicken", "imageSlug": "roast-chicken", "imageUrl": null, "description": "整鸡上桌的仪式感：皮脆肉嫩，配菜围成一圈花环，圣诞就该这样开场。", "ingredients": "脆皮烤全鸡 1 只；迷迭香、柠檬、烤小土豆、时蔬（装盘用）", "steps": "建议装盘（可改）：烤鸡回温复脆后整只置于大盘中央，柠檬切半、迷迭香枝环绕，蒜香黄油烤小土豆与时蔬围边；上桌后当面拆分，鸡汁淋回鸡肉。", "plating": "大盘如花环，整鸡居中，香草与柠檬点缀，趁热上桌。", "pairing": "波尔多梅洛，或热红酒", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 24}, {"id": 26, "category": "主菜", "name": "红酒炖牛肋条", "slug": "redwine-beef-rib", "imageSlug": "redwine-beef-rib", "imageUrl": null, "description": "红酒慢炖的牛肋条，酱汁浓得能挂住勺子——冬夜的主菜不需要解释。", "ingredients": "牛肋条、红酒、洋葱、胡萝卜、蒜、番茄膏、百里香、月桂叶、高汤、盐、黑胡椒、黄油", "steps": "建议做法（可改）：牛肋条煎至焦香取出；原锅炒软洋葱、胡萝卜与蒜，加番茄膏炒香，倒红酒刮锅底，入高汤、香草与牛肉，小火炖 2 小时至软烂；捞出牛肉，汤汁收浓加黄油调亮，浇回牛肉。", "plating": "深盘盛肉，酱汁半掩，胡萝卜与香草点缀，配烤小土豆或面包蘸汁。", "pairing": "同款红酒一杯，炖菜的酒与杯中的酒呼应", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 25}, {"id": 27, "category": "主菜", "name": "油封鸭腿配橙汁", "slug": "duck-confit", "imageSlug": "duck-confit", "imageUrl": null, "description": "鸭皮煎到酥脆，橙汁酱的酸甜切开油脂——法式经典，家里也能从容完成。", "ingredients": "油封鸭腿 2 只（市售成品亦可）、橙子 2 个、蜂蜜、鸡高汤、黄油、盐、黑胡椒", "steps": "鸭腿擦干，皮面朝下小火慢煎 8–10 分钟至皮酥，翻面热透；橙汁加蜂蜜与高汤小火收至浓稠，关火拌入黄油调亮，盐胡椒调味；酱汁淋盘，鸭腿置于其上，橙皮屑点缀。", "plating": "酱汁在盘底画弧，鸭腿斜放，橙瓣与香草叶陪衬。", "pairing": "梅洛或黑皮诺", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 26}, {"id": 28, "category": "主菜", "name": "味噌烤鳕鱼", "slug": "miso-cod", "imageSlug": "miso-cod", "imageUrl": null, "description": "味噌腌一夜，烤出焦糖色的边——日式割烹的克制，在家复刻。", "ingredients": "银鳕鱼 2 块、白味噌 3 汤匙、味淋 2 汤匙、清酒 1 汤匙、糖 1 茶匙", "steps": "味噌、味淋、清酒、糖调匀，抹满鳕鱼，冷藏腌 24 小时；刮去表面腌料，200℃ 烤 10–12 分钟至边缘焦糖化、鱼肉呈蒜瓣状；配腌姜片或柠檬角上桌。", "plating": "黑盘盛鱼，焦糖色朝上，旁置一小撮腌姜，留白大半。", "pairing": "冰镇清酒", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 27}, {"id": 29, "category": "主菜", "name": "蒜香黄油烤小土豆", "slug": "garlic-potato", "imageSlug": "garlic-potato", "imageUrl": null, "description": "小土豆压扁再烤，边脆心糯，黄油与蒜香渗进每一道裂缝。", "ingredients": "小土豆 500 克、黄油、蒜末、迷迭香、盐、黑胡椒、橄榄油", "steps": "小土豆带皮煮至筷子可穿透，沥干后在烤盘上逐个压扁；淋橄榄油、撒盐，220℃ 烤 25 分钟至边缘金黄酥脆；出炉拌入融化黄油、蒜末与迷迭香碎。", "plating": "粗陶盘盛装，迷迭香枝斜插，趁热上桌配主菜。", "pairing": "", "tags": "主厨推荐·新菜,配菜", "source": "chef", "notes": "", "sort": 28}, {"id": 30, "category": "主食", "name": "土豆丝春饼", "slug": "tudousi-chunbing", "imageSlug": "tudousi-chunbing", "imageUrl": null, "description": "春饼的薄、土豆丝的脆，一卷咬下去，是北方春天的开场白。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录", "source": "user", "notes": "", "sort": 29}, {"id": 31, "category": "主食", "name": "莆田炒饭", "slug": "putian-chaofan", "imageSlug": "putian-chaofan", "imageUrl": null, "description": "海鲜的鲜与米饭的香在锅里相遇，莆田人把海装进了一碗饭。", "ingredients": "", "steps": "", "plating": "", "pairing": "", "tags": "备忘录,莆田", "source": "user", "notes": "", "sort": 30}, {"id": 32, "category": "甜品", "name": "巧克力巴斯克配香草冰淇淋", "slug": "chocolate-basque", "imageSlug": "chocolate-basque", "imageUrl": null, "description": "焦黑的表皮下是熔岩般的巧克力心，香草冰淇淋在旁慢慢化开。", "ingredients": "（15cm 模具用量）奶油奶酪 350 克、黑巧克力 100 克、白砂糖 70 克、鸡蛋 3 个、淡奶油 150 克、低筋面粉 15 克；香草冰淇淋", "steps": "做法：奶酪放入容器隔热水软化，分两次加白砂糖拌匀，逐个加入鸡蛋拌匀，加入融化的巧克力拌匀，加入奶油，加入过筛面粉。\n烤制：230–240℃，26–30 分钟。", "plating": "糕体用加热的刀具切片装盘，冰淇淋用加热的勺子刮成贝壳卷装盘。", "pairing": "热蜂蜜苹果茶，或一小杯梅子酒", "tags": "招牌,圣诞", "source": "user", "notes": "", "sort": 31}, {"id": 33, "category": "甜品", "name": "热红酒炖梨", "slug": "mulled-wine-pear", "imageSlug": "mulled-wine-pear", "imageUrl": null, "description": "梨在热红酒里染成深红，香料的气息，是圣诞夜的收尾曲。", "ingredients": "梨 2 个、红酒 500ml、冰糖、肉桂、八角、丁香、橙皮", "steps": "建议做法（可改）：梨去皮留蒂，红酒加冰糖与香料煮沸转小火，入梨炖 25–30 分钟，期间翻面使其均匀上色；捞出梨，酒液收至糖浆状淋回，可配香草冰淇淋。", "plating": "整梨立于盘中，红酒糖浆环绕，肉桂棒斜靠，薄荷叶一点绿。", "pairing": "", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 32}, {"id": 34, "category": "甜品", "name": "抹茶提拉米苏", "slug": "matcha-tiramisu", "imageSlug": "matcha-tiramisu", "imageUrl": null, "description": "马斯卡彭的绵遇上抹茶的苦，意大利的浪漫换了一身京都的绿。", "ingredients": "马斯卡彭 250 克、淡奶油 200ml、蛋黄 2 个、糖 50 克、手指饼干、抹茶粉、热水、白巧克力碎（可选）", "steps": "蛋黄加糖隔热水打至浓稠发白，放凉拌入马斯卡彭；淡奶油打发至六分，拌入成慕斯糊；手指饼干快速蘸抹茶液（抹茶粉加热水调开）铺底，一层饼干一层慕斯，冷藏 4 小时以上；上桌前筛厚厚一层抹茶粉。", "plating": "方块切件，抹茶粉如苔原覆面，盘边一点白巧克力碎。", "pairing": "热蜂蜜苹果茶", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 33}, {"id": 35, "category": "甜品", "name": "桂花酒酿圆子", "slug": "guihua-jiuniang", "imageSlug": "guihua-jiuniang", "imageUrl": null, "description": "酒酿的微醺、桂花的香、小圆子的糯——江南的甜，从不声张。", "ingredients": "小圆子、酒酿、冰糖、干桂花、枸杞、水淀粉（可选）", "steps": "清水煮沸下小圆子，浮起后加酒酿与冰糖，微沸即关火（久煮酒香散）；可勾薄芡，盛碗撒干桂花与枸杞。", "plating": "白瓷碗盛装，桂花浮面，枸杞三两粒点红。", "pairing": "", "tags": "主厨推荐·新菜", "source": "chef", "notes": "", "sort": 34}, {"id": 36, "category": "酒水饮料", "name": "自制梅子酒", "slug": "meizi-jiu", "imageSlug": "meizi-jiu", "imageUrl": null, "description": "青梅、冰糖与时间，在玻璃罐里酿出一整年的酸甜。", "ingredients": "青梅 1kg、冰糖 500–700 克、35 度左右烧酒或伏特加 1.8L；密封玻璃罐", "steps": "青梅去蒂，盐水轻搓洗净，彻底晾干（有水易坏）；玻璃罐消毒晾干，梅子与冰糖交替入罐，倒入酒没过梅子，密封阴凉避光存放；3 个月可饮，半年更醇，1 年后捞出梅子另作他用。", "plating": "", "pairing": "配葱炒梭子蟹、冷泡糟卤虾；加冰或兑气泡水皆宜", "tags": "自制,备忘录", "source": "user", "notes": "自制酒水，比例可按口味在菜谱里调整记录。", "sort": 35}, {"id": 37, "category": "酒水饮料", "name": "自制梅子露", "slug": "meizi-lu", "imageSlug": "meizi-lu", "imageUrl": null, "description": "不加酒的梅子露，兑气泡水是夏天的答案，兑热水是冬夜的安慰。", "ingredients": "青梅、冰糖（1:1）；密封玻璃罐", "steps": "青梅去蒂洗净晾干，与冰糖 1:1 交替入消毒过的玻璃罐，密封置阴凉处；冰糖化尽、梅子皱缩后（约 2–4 周）滤出露液冷藏。饮用时以 1:4–1:6 兑气泡水或温水。", "plating": "", "pairing": "配酸菜鱼解辣，配巴斯克解腻", "tags": "自制,备忘录", "source": "user", "notes": "自制饮品，无酒精，家人皆可饮。", "sort": 36}, {"id": 38, "category": "酒水饮料", "name": "法国波尔多梅洛红酒", "slug": "merlot", "imageSlug": "merlot", "imageUrl": null, "description": "梅洛的圆润与李子香，是圣诞晚宴里为牛肉准备的那一杯。", "ingredients": "", "steps": "", "plating": "", "pairing": "黛安娜牛隔膜、香草黄油煎牛肋条、红酒炖牛肋条", "tags": "圣诞,酒单", "source": "user", "notes": "圣诞晚宴酒单：法国波尔多种植区梅洛红酒。侍酒温度 16–18℃，提前醒酒 30 分钟。", "sort": 37}, {"id": 39, "category": "酒水饮料", "name": "混合莓果汁", "slug": "berry-juice", "imageSlug": "berry-juice", "imageUrl": null, "description": "莓果的酸甜在杯中炸开，是不喝酒的人的圣诞特调。", "ingredients": "混合莓果（草莓、蓝莓、树莓等）、蜂蜜、柠檬汁、气泡水或清水、薄荷叶", "steps": "建议做法（可改）：莓果加少许水与蜂蜜打成泥，过筛去籽，加柠檬汁调酸；杯中加冰，倒入莓果汁，气泡水补满，薄荷叶与整颗莓果装饰。", "plating": "", "pairing": "配牛油果莎莎、巧克力巴斯克", "tags": "圣诞", "source": "user", "notes": "", "sort": 38}, {"id": 40, "category": "酒水饮料", "name": "热蜂蜜苹果茶", "slug": "honey-apple-tea", "imageSlug": "honey-apple-tea", "imageUrl": null, "description": "苹果与肉桂在热水里舒展，蜂蜜收尾——捧在手里，冬天就慢了下来。", "ingredients": "苹果、红茶包或散茶、蜂蜜、肉桂棒、柠檬片", "steps": "建议做法（可改）：苹果切片与肉桂棒入水煮 10 分钟，关火入红茶焖 3 分钟，滤出后加蜂蜜与柠檬片，趁热饮用。", "plating": "", "pairing": "配巧克力巴斯克、抹茶提拉米苏", "tags": "圣诞", "source": "user", "notes": "", "sort": 39}, {"id": 41, "category": "酒水饮料", "name": "热红酒", "slug": "mulled-wine", "imageSlug": "mulled-wine", "imageUrl": null, "description": "橙皮、肉桂与八角在红酒里升起雾气，圣诞市集的香气搬回了家。", "ingredients": "红酒 750ml、橙子 1 个、苹果半个、冰糖、肉桂、八角、丁香、香叶", "steps": "红酒入锅，加橙片、苹果块与香料、冰糖，小火加热至微沸边缘（勿大滚，酒香会散），关火焖 15 分钟，滤出装杯，橙片与肉桂棒装饰。", "plating": "", "pairing": "配烤全鸡、红酒炖牛肋条；炖梨的酒液亦可同源", "tags": "圣诞二人套餐", "source": "user", "notes": "", "sort": 40}], "sets": [{"id": 1, "name": "2026 圣诞二人套餐", "slug": "christmas-2026-duo", "subtitle": "主厨推荐 · 当季套餐", "description": "两个人的圣诞：柚子的清、板栗南瓜的暖、整鸡的仪式与红酒炖牛肉的浓，最后以一颗红酒梨收尾。", "pairing": "热红酒开场，波尔多梅洛佐主菜，热蜂蜜苹果茶收尾。", "sort": 0, "courses": [{"course": "前菜", "dishSlug": "pomelo-arugula"}, {"course": "汤", "dishSlug": "chestnut-pumpkin-soup"}, {"course": "主菜", "dishSlug": "roast-chicken", "note": "整鸡上桌，当面拆分"}, {"course": "主菜", "dishSlug": "redwine-beef-rib"}, {"course": "甜品", "dishSlug": "mulled-wine-pear"}]}, {"id": 2, "name": "圣诞晚宴套餐", "slug": "christmas-banquet", "subtitle": "主厨的圣诞晚宴菜单", "description": "煎三文鱼扇贝开场，南海风味火锅压轴——一场属于家人朋友的圣诞晚宴。", "pairing": "法国波尔多种植区梅洛红酒、混合莓果汁、热蜂蜜苹果茶。", "sort": 1, "courses": [{"course": "前菜", "dishSlug": "salmon-pumpkin"}, {"course": "前菜", "dishSlug": "avocado-salsa"}, {"course": "主菜", "dishSlug": "beef-rib-asparagus"}, {"course": "主菜", "dishSlug": "nanhai-hotpot", "note": "贝类、菌类、虾"}, {"course": "甜品", "dishSlug": "chocolate-basque"}]}, {"id": 3, "name": "春节团圆套餐", "slug": "spring-festival", "subtitle": "节日套餐框架 · 可调整", "description": "糟卤与腐皮开席，鲫鱼萝卜汤压桌，莆田炒饭收尾——团圆饭的骨架先搭好，年菜慢慢添。", "pairing": "自制梅子酒佐海鲜，梅子露气泡水照顾不喝酒的家人。", "sort": 2, "courses": [{"course": "前菜", "dishSlug": "zaolu-xia"}, {"course": "前菜", "dishSlug": "fupi-juan"}, {"course": "汤", "dishSlug": "luobo-jiyu-tang"}, {"course": "主菜", "dishSlug": "congchao-suozixie"}, {"course": "主菜", "dishSlug": "congshao-baoyu"}, {"course": "主食", "dishSlug": "putian-chaofan"}, {"course": "甜品", "dishSlug": "guihua-jiuniang"}]}, {"id": 4, "name": "生日套餐", "slug": "birthday", "subtitle": "节日套餐框架 · 可调整", "description": "生牛肉薄片与温泉蛋的精致开场，黛安娜牛隔膜的法式浪漫，巴斯克代替生日蛋糕。", "pairing": "波尔多梅洛，提前醒酒半小时。", "sort": 3, "courses": [{"course": "前菜", "dishSlug": "beef-carpaccio"}, {"course": "前菜", "dishSlug": "truffle-egg"}, {"course": "主菜", "dishSlug": "diana-beef"}, {"course": "配菜", "dishSlug": "garlic-potato"}, {"course": "甜品", "dishSlug": "chocolate-basque", "note": "插一支蜡烛，就是生日蛋糕"}]}, {"id": 5, "name": "纪念日套餐", "slug": "anniversary", "subtitle": "节日套餐框架 · 可调整", "description": "三文鱼与扇贝的招牌开场，油封鸭腿的法式主菜，抹茶提拉米苏的清苦收尾——两个人的纪念日。", "pairing": "自制梅子酒开场，热蜂蜜苹果茶配甜品。", "sort": 4, "courses": [{"course": "前菜", "dishSlug": "salmon-scallop"}, {"course": "前菜", "dishSlug": "lemon-scallop"}, {"course": "主菜", "dishSlug": "duck-confit"}, {"course": "甜品", "dishSlug": "matcha-tiramisu"}]}]};
+const KEY="shan-zhi-jian-local-v1";
+let db; try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(INITIAL)}catch(e){db=structuredClone(INITIAL)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("浏览器存不下了，多半是图片太大。")}}
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GRADS=[["#737A68","#514B42"],["#9A7957","#78634F"],["#858A8C","#514B42"],["#788B70","#3f4a3a"],["#C7AA80","#78634F"],["#526858","#292A27"]];
+function ph(d,h){ if(d.imageUrl) return `<div class="ph" ${h?`style="height:${h}px"`:""}><img src="${d.imageUrl}"></div>`;
+ const g=GRADS[(d.id||0)%GRADS.length];
+ return `<div class="ph serif" style="${h?`height:${h}px;`:""}background:linear-gradient(140deg,${g[0]},${g[1]})">${esc((d.name||"山")[0])}</div>`}
+function card(d){return `<div class="card" onclick="openDetail(${d.id})">${ph(d)}<div class="body">
+<h3 class="serif">${esc(d.name)}</h3><p>${esc(d.description)}</p>
+<div class="tags">${esc(d.category)}${d.tags?" · "+esc(d.tags):""}${d.steps?"":" · 菜谱待补录"}</div></div></div>`}
+const SEASONS=[
+ {en:"SPRING",zh:"春之录",color:"#788B70",text:"雨水与嫩芽，山野刚刚醒来。",slugs:["salmon-scallop","fupi-juan","tudousi-chunbing","guihua-jiuniang"]},
+ {en:"SUMMER",zh:"夏之录",color:"#526858",text:"林影深处湿气未散，海味正当其时。夏要清、要凉、要鲜活。",slugs:["congchao-suozixie","mentaiko-zucchini","avocado-salsa","lemon-scallop","meizi-lu"]},
+ {en:"AUTUMN",zh:"秋之录",color:"#9A7957",text:"成熟与收获，暖阳落在食材最丰盛的时节。",slugs:["luobo-jiyu-tang","congshao-jiayu","putian-chaofan","meizi-jiu"]},
+ {en:"WINTER",zh:"冬之录",color:"#858A8C",text:"雾白与静寂，热汤、炖菜与热红酒的季节。",slugs:["chestnut-pumpkin-soup","redwine-beef-rib","roast-chicken","mulled-wine-pear","mulled-wine"]}];
+let season=3;
+function renderSeasons(){
+ document.getElementById("seasonTabs").innerHTML=SEASONS.map((s,i)=>
+  `<button class="${i===season?"on":""}" onclick="season=${i};renderSeasons()">${s.en}<br>${s.zh}</button>`).join("");
+ const s=SEASONS[season],by={};db.dishes.forEach(d=>by[d.slug]=d);
+ document.getElementById("seasonPanel").style.background=`linear-gradient(150deg,${s.color},#292A27)`;
+ document.getElementById("seasonPanel").innerHTML=`<h3 class="en">${s.en}</h3><p class="serif" style="font-size:19px;letter-spacing:.15em">${s.zh} · ${s.text}</p>
+ <div class="dishes">${s.slugs.filter(x=>by[x]).map(x=>`<button class="chip" onclick="openDetail(${by[x].id})">${esc(by[x].name)}</button>`).join("")}</div>`;
+}
+let cat="全部",query="";
+function renderMenu(){
+ const cats=["全部","前菜","汤","主菜","主食","甜品","酒水饮料"];
+ document.getElementById("catBar").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" onclick="cat='${c}';renderMenu()">${c}</button>`).join("")
+  +`<input placeholder="搜索菜名 / 标签" value="${esc(query)}" oninput="query=this.value;renderGrid()">`;
+ renderGrid();
+}
+function renderGrid(){
+ const list=db.dishes.filter(d=>(cat==="全部"||d.category===cat)&&(!query||(d.name+d.tags+d.description).includes(query)));
+ document.getElementById("menuGrid").innerHTML=list.length?list.map(card).join(""):'<p>没有找到。</p>';
+}
+function renderSets(){
+ const by={};db.dishes.forEach(d=>by[d.slug]=d);
+ document.getElementById("setList").innerHTML=db.sets.map(s=>`<div class="set">
+ <h3 class="serif">${esc(s.name)}</h3><div class="sub">${esc(s.subtitle)}</div><p>${esc(s.description)}</p>
+ <ol>${s.courses.map(c=>{const d=by[c.dishSlug];return d?`<li onclick="openDetail(${d.id})">${esc(c.course)} · ${esc(d.name)}${c.note?"（"+esc(c.note)+"）":""}</li>`:""}).join("")}</ol>
+ <p class="note">酒水搭配：${esc(s.pairing)}</p></div>`).join("");
+}
+function renderDrinks(){document.getElementById("drinkGrid").innerHTML=db.dishes.filter(d=>d.category==="酒水饮料").map(card).join("")}
+function renderRecipes(){document.getElementById("recipeGrid").innerHTML=db.dishes.map(card).join("")}
+function render(){renderSeasons();renderMenu();renderSets();renderDrinks();renderRecipes()}
+function openDetail(id){const d=db.dishes.find(x=>x.id===id);if(!d)return;
+ document.getElementById("detailBody").innerHTML=
+ (d.imageUrl?`<img class="cover" src="${d.imageUrl}">`:ph(d,220))+
+ `<h3 class="serif">${esc(d.name)}</h3><p class="desc">${esc(d.description)}</p>
+ ${d.ingredients?`<h4>材料</h4><div class="txt">${esc(d.ingredients)}</div>`:""}
+ ${d.steps?`<h4>做法</h4><div class="txt">${esc(d.steps)}</div>`:`<h4>做法</h4><div class="txt">菜谱待补录——点下方「编辑菜谱」写下你的做法。</div>`}
+ ${d.plating?`<h4>摆盘</h4><div class="txt">${esc(d.plating)}</div>`:""}
+ ${d.pairing?`<h4>搭配</h4><div class="txt">${esc(d.pairing)}</div>`:""}
+ ${d.notes?`<h4>备注</h4><div class="txt">${esc(d.notes)}</div>`:""}
+ <div class="row"><button class="btn ghost" onclick="detailDlg.close()">关闭</button>
+ <button class="btn ghost" onclick="delDish(${d.id})">删除</button>
+ <button class="btn" onclick="detailDlg.close();openEdit(${d.id})">编辑菜谱 / 换图</button></div>`;
+ detailDlg.showModal();
+}
+let editingId=null,photoData=null;
+function openEdit(id){editingId=id;photoData=null;const d=id?db.dishes.find(x=>x.id===id):null;
+ document.getElementById("editTitle").textContent=d?"编辑菜谱":"新增菜谱";
+ const set=(i,v)=>document.getElementById(i).value=v||"";
+ set("f-name",d&&d.name);set("f-cat",d?d.category:"前菜");set("f-desc",d&&d.description);
+ set("f-ing",d&&d.ingredients);set("f-steps",d&&d.steps);set("f-plating",d&&d.plating);
+ set("f-pairing",d&&d.pairing);set("f-tags",d&&d.tags);set("f-notes",d&&d.notes);
+ document.getElementById("f-photo").value="";editDlg.showModal();
+}
+document.getElementById("f-photo").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height));
+ const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);photoData=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(img.src)};
+ img.src=URL.createObjectURL(f)};
+function saveDish(){const v=i=>document.getElementById(i).value.trim();const name=v("f-name");
+ if(!name){alert("菜名必填");return}
+ const fields={name,category:v("f-cat"),description:v("f-desc"),ingredients:v("f-ing"),steps:v("f-steps"),
+  plating:v("f-plating"),pairing:v("f-pairing"),tags:v("f-tags"),notes:v("f-notes")};
+ if(editingId){const d=db.dishes.find(x=>x.id===editingId);Object.assign(d,fields);if(photoData)d.imageUrl=photoData}
+ else db.dishes.push({id:Date.now(),slug:"dish-"+Date.now(),imageSlug:"",imageUrl:photoData,source:"user",sort:db.dishes.length,...fields});
+ save();editDlg.close();render();
+}
+function delDish(id){const d=db.dishes.find(x=>x.id===id);
+ if(confirm("删除「"+d.name+"」？")){db.dishes=db.dishes.filter(x=>x.id!==id);save();detailDlg.close();render()}}
+function exportJSON(){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+ a.download="shan-zhi-jian-data.json";a.click()}
+function resetData(){if(confirm("恢复初始数据？本机修改会清空。")){db=structuredClone(INITIAL);save();render()}}
+render();
+</script></body></html>
